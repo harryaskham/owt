@@ -7,6 +7,10 @@ let
     virtualenv
   ]);
   pythonEnv = pkgs.python3.withPackages pythonPkgs;
+  cpuLibs = with pkgs; [
+    zlib
+    stdenv.cc.cc.lib
+  ];
   rocmLibs = with pkgs; [
     zlib
     zlib.dev
@@ -25,7 +29,11 @@ let
   useCPU = acceleration == "cpu";
   venv = if useCUDA then ".venv-cuda" else if useROCm then ".venv-rocm" else if useCPU then ".venv-cpu" else ".venv";
 in pkgs.mkShell (
-  (optionalAttrs (enableMoshi && !onWSL) {
+  # numpy's wheel loads libstdc++ at run time.
+  (optionalAttrs (useCPU && !onWSL) {
+    NIX_LD_LIBRARY_PATH = pkgs.lib.makeLibraryPath cpuLibs;
+  }) // (
+  optionalAttrs (enableMoshi && !onWSL) {
     NIX_LD_LIBRARY_PATH = pkgs.lib.makeLibraryPath [ pkgs.portaudio ];
     NIX_LD = with pkgs; lib.fileContents "${stdenv.cc}/nix-support/dynamic-linker";
   }) // (

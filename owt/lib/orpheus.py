@@ -4,7 +4,7 @@ from owt.lib import stream, encoding, tts
 import os
 import logging
 import numpy as np
-import gguf_orpheus
+import gguf_orpheus  # type: ignore
 import time
 
 def run(

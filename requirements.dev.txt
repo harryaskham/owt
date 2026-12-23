@@ -1,4 +1,5 @@
-mypy
+# The last version that accepts how owt/summat writes its ParamSpec types.
+mypy==1.11.2
 flask-httpauth-stubs
 types-requests
 python-lsp-server

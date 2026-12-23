@@ -10,6 +10,10 @@ packages = "owt"
 enable_incomplete_feature = "NewGenericSyntax"
 check_untyped_defs = true
 
+# scripts/site draws the website and is checked by its own scripts/site/check.py.
+[tool.pytest.ini_options]
+testpaths = ["owt", "tests", "example"]
+
 [tool.pylsp-mypy]
 enabled = true
 live_mode = true
